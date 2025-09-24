@@ -50,3 +50,10 @@ Feel free to create an [issue](https://github.com/clerk/clerk-docs/issues) with 
 You can discuss ideas, ask questions, and meet others from the community in our [Discord](https://clerk.com/discord).
 
 If you prefer, you can also find support through our [Twitter](https://twitter.com/ClerkDev), or you can [email](mailto:support@clerk.dev) us!
+
+## Auto-generated API docs
+
+We generate comprehensive API reference pages for any Typedoc entries not yet referenced in guides.
+
+- Generate: `npm run docs:generate-api`
+- Output: `docs/references/api/` with an `overview.mdx` and per-entry pages.
