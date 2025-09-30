@@ -269,4 +269,15 @@ export const db = {
     if (error && error.code !== 'PGRST116') throw error;
     return data;
   },
+
+  async getPostByPostformeId(postformePostId: string) {
+    const { data, error } = await supabaseAdmin
+      .from('scheduled_posts')
+      .select('*')
+      .eq('postforme_job_id', postformePostId)
+      .single();
+    
+    if (error && error.code !== 'PGRST116') throw error;
+    return data;
+  },
 };
