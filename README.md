@@ -1,59 +1,253 @@
-<p align="center">
-  <a href="https://clerk.com?utm_source=github&utm_medium=clerk_docs" target="_blank" rel="noopener noreferrer">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://images.clerk.com/static/logo-dark-mode-400x400.png">
-      <img src="https://images.clerk.com/static/logo-light-mode-400x400.png" height="64">
-    </picture>
-  </a>
-  <br />
-</p>
-<div align="center">
-  <h1>
-    Clerk Documentation
-  </h1>
-  <h3>More than authentication.<br />Complete user management.</h3>
-  <a href="https://www.npmjs.com/package/@clerk/clerk-js">
-    <img alt="" src="https://img.shields.io/npm/dm/@clerk/clerk-js" />
-  </a>
-  <a href="https://clerk.com/discord">
-    <img alt="Discord" src="https://img.shields.io/discord/856971667393609759?color=7389D8&label&logo=discord&logoColor=ffffff" />
-  </a>
-  <a href="https://twitter.com/clerkdev">
-    <img alt="Twitter" src="https://img.shields.io/twitter/url.svg?label=%40clerkdev&style=social&url=https%3A%2F%2Ftwitter.com%2Fclerkdev" />
-  </a> 
-  <br />
-  <br />
-  <img alt="Clerk Hero Image" src="https://github.com/clerk/clerk-docs/blob/df9c607030f351d359c752e2a237664cfb098ba9/public/images/home/docs-hero-light.svg">
-</div>
+# SocialFlow - Social Media Management SaaS Platform
 
-## Community
+A comprehensive full-stack social media management platform built with Next.js, TypeScript, Clerk authentication, Stripe payments, and Postforme.dev API integration.
 
-Clerk is more than authentication, and we want to convey every feature of Clerk as best as we can to make authentication and user management simpler for everyone. Explaining these concepts can sometimes be tricky, but with the help of a community, we can collaborate, share ideas, find the right words, and achieve greater clarity.
+## 🚀 Features
 
-We encourage you to contribute to Clerk's documentation! You can get started by following [this guide](./CONTRIBUTING.md).
+- **Multi-Platform Social Media Management**: Connect and manage accounts across Twitter, Facebook, Instagram, LinkedIn, YouTube, and TikTok
+- **Smart Post Scheduling**: Schedule posts with optimal timing recommendations
+- **Content Calendar**: Visual calendar view for content planning
+- **Analytics & Insights**: Track performance with detailed engagement metrics
+- **Team Collaboration**: Work together with team members on content approval
+- **Subscription Management**: Flexible pricing tiers with Stripe integration
+- **Real-time Notifications**: Stay updated with post status and engagement
 
-> This repository contains the open-source documentation _content_ for [Clerk docs](https://clerk.com/docs). The _source code_ for the docs site is not yet open source, so if you have any questions or suggestions about _non-content_ related matters, please [reach out](https://clerk.com/support).
+## 🛠️ Tech Stack
 
-## Found an issue?
+- **Frontend**: Next.js 14, React, TypeScript, Tailwind CSS
+- **Authentication**: Clerk
+- **Payments**: Stripe
+- **Database**: Bolt Database
+- **Social Media API**: Postforme.dev
+- **UI Components**: Radix UI, Lucide Icons
+- **State Management**: React Query
+- **Form Handling**: React Hook Form with Zod validation
 
-If you have found an issue with our documentation, please create an [issue](https://github.com/clerk/clerk-docs/issues).
+## 📋 Prerequisites
 
-If it's a quick fix, such as a misspelled word or a broken link, feel free to skip creating an issue.  
-Go ahead and create a [pull request](https://github.com/clerk/clerk-docs/pulls) with the solution. :rocket:
+- Node.js 18+ 
+- npm or yarn
+- Clerk account for authentication
+- Stripe account for payments
+- Bolt Database account
+- Postforme.dev API access
 
-## Want to leave feedback?
+## 🚀 Getting Started
 
-Feel free to create an [issue](https://github.com/clerk/clerk-docs/issues) with the **feedback** label. Our team will take a look at it and get back to you as soon as we can!
+### 1. Clone the Repository
 
-## Connect with us
+```bash
+git clone <repository-url>
+cd social-media-saas
+```
 
-You can discuss ideas, ask questions, and meet others from the community in our [Discord](https://clerk.com/discord).
+### 2. Install Dependencies
 
-If you prefer, you can also find support through our [Twitter](https://twitter.com/ClerkDev), or you can [email](mailto:support@clerk.dev) us!
+```bash
+npm install
+# or
+yarn install
+```
 
-## Auto-generated API docs
+### 3. Environment Setup
 
-We generate comprehensive API reference pages for any Typedoc entries not yet referenced in guides.
+Copy the example environment file and fill in your credentials:
 
-- Generate: `npm run docs:generate-api`
-- Output: `docs/references/api/` with an `overview.mdx` and per-entry pages.
+```bash
+cp .env.example .env.local
+```
+
+Update `.env.local` with your actual credentials:
+
+```env
+# Clerk Authentication
+NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=pk_test_...
+CLERK_SECRET_KEY=sk_test_...
+NEXT_PUBLIC_CLERK_SIGN_IN_URL=/sign-in
+NEXT_PUBLIC_CLERK_SIGN_UP_URL=/sign-up
+NEXT_PUBLIC_CLERK_AFTER_SIGN_IN_URL=/dashboard
+NEXT_PUBLIC_CLERK_AFTER_SIGN_UP_URL=/dashboard
+
+# Stripe Payment Processing
+NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=pk_test_...
+STRIPE_SECRET_KEY=sk_test_...
+STRIPE_WEBHOOK_SECRET=whsec_...
+
+# Database (Bolt)
+DATABASE_URL=bolt://username:password@host:port/database
+
+# Postforme.dev API
+POSTFORME_API_KEY=your_postforme_api_key
+POSTFORME_BASE_URL=https://api.postforme.dev
+
+# Application
+NEXT_PUBLIC_APP_URL=http://localhost:3000
+```
+
+### 4. Database Setup
+
+Initialize the database schema:
+
+```bash
+npm run db:init
+```
+
+### 5. Run Development Server
+
+```bash
+npm run dev
+# or
+yarn dev
+```
+
+Open [http://localhost:3000](http://localhost:3000) to view the application.
+
+## 🏗️ Project Structure
+
+```
+src/
+├── app/                    # Next.js app router pages
+│   ├── api/               # API routes
+│   ├── dashboard/         # Dashboard pages
+│   ├── sign-in/          # Authentication pages
+│   └── sign-up/
+├── components/            # Reusable UI components
+│   ├── ui/               # Base UI components
+│   └── dashboard/        # Dashboard-specific components
+├── lib/                  # Utility libraries
+│   ├── auth.ts          # Authentication helpers
+│   ├── database.ts      # Database operations
+│   ├── stripe.ts        # Stripe integration
+│   ├── postforme.ts     # Postforme.dev API client
+│   └── utils.ts         # General utilities
+├── types/               # TypeScript type definitions
+└── hooks/               # Custom React hooks
+```
+
+## 🔧 Configuration
+
+### Clerk Authentication
+
+1. Create a Clerk account at [clerk.com](https://clerk.com)
+2. Create a new application
+3. Copy your publishable key and secret key
+4. Set up OAuth providers (Google, GitHub, etc.)
+5. Configure webhooks for user sync
+
+### Stripe Payments
+
+1. Create a Stripe account at [stripe.com](https://stripe.com)
+2. Get your API keys from the dashboard
+3. Set up webhook endpoints:
+   - `https://yourdomain.com/api/webhooks/stripe`
+4. Create products and prices for subscription tiers
+
+### Postforme.dev Integration
+
+1. Sign up for Postforme.dev API access
+2. Get your API key
+3. Configure OAuth applications for each social platform
+4. Set up webhook endpoints for post status updates
+
+## 📊 Database Schema
+
+The application uses the following main tables:
+
+- `users` - User profiles linked to Clerk
+- `subscription_tiers` - Available subscription plans
+- `user_subscriptions` - Active user subscriptions
+- `social_accounts` - Connected social media accounts
+- `scheduled_posts` - Posts to be published
+- `webhook_events` - Audit trail of webhook events
+- `usage_stats` - User usage tracking
+- `analytics` - Performance metrics
+
+## 🔌 API Endpoints
+
+### Authentication
+- `POST /api/webhooks/clerk` - Clerk user sync webhook
+
+### Stripe
+- `POST /api/stripe/checkout` - Create checkout session
+- `POST /api/stripe/portal` - Create customer portal session
+- `POST /api/webhooks/stripe` - Stripe webhook handler
+
+### Social Media
+- `POST /api/social/connect` - Connect social account
+- `GET /api/social/accounts` - Get connected accounts
+- `DELETE /api/social/disconnect` - Disconnect account
+
+### Posts
+- `POST /api/posts` - Create new post
+- `GET /api/posts` - Get user posts
+- `GET /api/posts/stats` - Get post statistics
+
+### Subscription
+- `GET /api/subscription/status` - Get subscription status
+
+## 🚀 Deployment
+
+### Vercel (Recommended)
+
+1. Connect your GitHub repository to Vercel
+2. Set environment variables in Vercel dashboard
+3. Deploy automatically on push to main branch
+
+### Docker
+
+```bash
+# Build the image
+docker build -t social-media-saas .
+
+# Run the container
+docker run -p 3000:3000 social-media-saas
+```
+
+## 🧪 Testing
+
+```bash
+# Run tests
+npm run test
+
+# Run type checking
+npm run type-check
+
+# Run linting
+npm run lint
+```
+
+## 📝 Contributing
+
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
+
+## 📄 License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+## 🆘 Support
+
+For support, email support@socialflow.com or join our Slack channel.
+
+## 🗺️ Roadmap
+
+- [ ] Advanced analytics dashboard
+- [ ] Team collaboration features
+- [ ] Content templates
+- [ ] AI-powered content suggestions
+- [ ] Mobile app
+- [ ] White-label solutions
+- [ ] Advanced scheduling algorithms
+- [ ] Social listening features
+
+## 🙏 Acknowledgments
+
+- [Next.js](https://nextjs.org/) for the amazing React framework
+- [Clerk](https://clerk.com/) for authentication
+- [Stripe](https://stripe.com/) for payments
+- [Postforme.dev](https://postforme.dev/) for social media API
+- [Tailwind CSS](https://tailwindcss.com/) for styling
+- [Radix UI](https://www.radix-ui.com/) for accessible components

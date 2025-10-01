@@ -1,0 +1,30 @@
+import { currentUser } from '@clerk/nextjs/server'
+import { redirect } from 'next/navigation'
+import { DashboardSidebar } from '@/components/dashboard/sidebar'
+import { DashboardHeader } from '@/components/dashboard/header'
+
+export default async function DashboardLayout({
+  children,
+}: {
+  children: React.ReactNode
+}) {
+  const user = await currentUser()
+
+  if (!user) {
+    redirect('/sign-in')
+  }
+
+  return (
+    <div className="min-h-screen bg-gray-50">
+      <DashboardSidebar />
+      <div className="lg:pl-64">
+        <DashboardHeader user={user} />
+        <main className="py-6">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            {children}
+          </div>
+        </main>
+      </div>
+    </div>
+  )
+}
